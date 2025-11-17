@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>MLT 7050 — Ultra Pro Max (Telingish → Malayalam)</title>
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<style>
+  /* Ultra Pro Max theme — clean, modern, responsive */
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --glass: rgba(255,255,255,0.03);
+    --accent1:#7ef9d6;
+    --accent2:#9a7cff;
+    --muted: #98a0b3;
+    --accent-cta: linear-gradient(90deg,var(--accent1),var(--accent2));
+    --radius:14px;
+    --glass-2: rgba(255,255,255,0.02);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:
+    radial-gradient(800px 400px at 10% 10%, rgba(122,85,255,0.06), transparent),
+    linear-gradient(180deg,#071029 0%, #020417 100%); color: #e6f3ff; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+  .container{max-width:1100px;margin:28px auto;padding:20px;display:grid;grid-template-columns: 1fr 420px;gap:20px}
+  @media (max-width:980px){ .container{grid-template-columns:1fr; padding:16px} }
+
+  /* Header */
+  .brand{display:flex;align-items:center;gap:14px}
+  .badge{width:84px;height:84px;border-radius:18px;display:grid;place-items:center;
+         background: linear-gradient(135deg,var(--accent1),var(--accent2)); color:#041; font-weight:800; font-size:20px; box-shadow: 0 8px 30px rgba(150,100,255,0.12);}
+  .meta h1{margin:0;font-size:20px;letter-spacing:0.4px}
+  .meta p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+
+  /* Card */
+  .card{
+    border-radius:var(--radius);
+    padding:16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.008));
+    border: 1px solid rgba(255,255,255,0.03);
+    box-shadow: 0 10px 30px rgba(2,6,12,0.7);
+  }
+
+  /* Left panel */
+  .left .label{font-size:13px;color:var(--muted);margin-bottom:8px}
+  textarea#input{
+    width:100%; min-height:180px; resize:vertical; padding:14px; border-radius:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border:1px solid rgba(255,255,255,0.02); color:inherit; font-size:15px; outline:none;
+  }
+  .controls{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+  .btn-primary{background:var(--accent-cta);color:#031124;box-shadow:0 8px 24px rgba(120,90,255,0.06)}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04); color:var(--muted);}
+
+  .hint{color:var(--muted);font-size:13px;margin-top:10px}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* Right column */
+  .right{display:flex;flex-direction:column;gap:12px}
+  .output{min-height:180px;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px dashed rgba(255,255,255,0.03);font-size:18px;white-space:pre-wrap}
+  .samples{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{padding:8px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(126,249,214,0.06), rgba(154,124,255,0.04));border:1px solid rgba(255,255,255,0.02);cursor:pointer;color:var(--accent1);font-weight:600}
+
+  /* Voice controls */
+  .voice-box{display:flex;flex-direction:column;gap:8px}
+  .voice-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  select.voice-select{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+  input[type=range]{width:180px}
+
+  /* Footer */
+  .footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-top:12px}
+
+  /* small responsive tweaks */
+  @media (max-width:520px){
+    .badge{width:64px;height:64px;font-size:16px}
+    textarea#input{min-height:140px}
+    .output{min-height:140px}
+  }
+
+  /* subtle micro-animations */
+  .btn:hover{transform:translateY(-2px); transition:transform .12s ease}
+  .chip:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+  <main class="container">
+    <section class="card left">
+      <div class="brand">
+        <div class="badge">MLT<br>7050</div>
+        <div class="meta">
+          <h1>MLT 7050 — Ultra Pro Max</h1>
+          <p>Romanized Telugu (Telingish) → Malayalam. High-quality voice engine, responsive & mobile-ready.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <div class="label">Enter Telingish (romanized Telugu)</div>
+        <textarea id="input" placeholder="Type here. To preserve a name: capitalize it (Rama) or wrap in [brackets] like [rama]. Use the Mark button to wrap a selection."></textarea>
+
+        <div class="controls">
+          <button id="convert" class="btn btn-primary">Transliterate → Malayalam</button>
+          <button id="mark" class="btn btn-ghost" title="Select a word, then click to wrap as name">Mark selection as Name</button>
+          <button id="copyOut" class="btn btn-ghost">Copy Output</button>
+          <button id="clear" class="btn btn-ghost">Clear</button>
+        </div>
+
+        <div class="hint">Tip: double letters for long vowels/gemination (aa, ee, oo, nn). If output still looks wrong paste examples below and I'll tune mapping.</div>
+
+        <div style="margin-top:10px" class="voice-box card" aria-hidden="false">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="small">Voice Engine</div>
+            <div class="small">Quality depends on available browser/OS voices</div>
+          </div>
+
+          <div class="voice-row">
+            <select id="voiceSelect" class="voice-select" aria-label="Select voice"></select>
+
+            <label class="small">Rate <input id="rate" type="range" min="0.6" max="1.4" step="0.05" value="0.95" /></label>
+            <label class="small">Pitch <input id="pitch" type="range" min="0.6" max="2.0" step="0.05" value="1.0" /></label>
+          </div>
+
+          <div class="controls" style="margin-top:6px">
+            <button id="speakMalay" class="btn btn-primary">🔊 Speak Malayalam Output</button>
+            <button id="speakNames" class="btn btn-ghost">🔈 Speak Preserved Names</button>
+            <button id="speakSmart" class="btn btn-ghost">🔊 Smart Speak (names+Malayalam)</button>
+          </div>
+
+          <div class="small" style="margin-top:6px">If your device has no Malayalam voice, choose any voice and use the Smart Speak — the app falls back gracefully to en-IN or another available voice.</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card right">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <label class="small">Malayalam Output</label>
+          <div class="small">Preview & controls</div>
+        </div>
+        <div id="output" class="output">(converted text will appear here)</div>
+      </div>
+
+      <div>
+        <label class="small">Quick samples (tap to insert)</label>
+        <div class="samples">
+          <div class="chip">namaskaaram</div>
+          <div class="chip">ela unnaavu</div>
+          <div class="chip">nenu baagunnanu</div>
+          <div class="chip">ente peru [Rama]</div>
+          <div class="chip">nalla vishayam</div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:space-between">
+        <div class="small">Built with ❤️ — MLT 7050 • Ultra Pro</div>
+        <div class="small">Mobile & laptop ready</div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+/* =======================
+   Improved transliteration engine + name-preserve
+   ======================= */
+
+/* --- mapping tables (expanded but still demo-level) --- */
+const CONS = {
+  'k':'ക','kh':'ഖ','g':'ഗ','gh':'ഘ','ng':'ങ',
+  'c':'ച','ch':'ച','j':'ജ','jh':'ഝ','nj':'ഞ',
+  't':'ത','tt':'റ്റ്','d':'ദ','dd':'ഡ്','n':'ന',
+  'p':'പ','ph':'ഫ','b':'ബ','bh':'ഭ','m':'മ',
+  'y':'യ','r':'ര','l':'ല','v':'വ','w':'വ','s':'സ','sh':'ശ','ss':'ഷ','h':'ഹ','z':'സ','q':'ക','x':'ക്സ'
+};
+
+const INDEP_VOW = {'a':'അ','aa':'ആ','i':'ഇ','ii':'ഈ','u':'ഉ','uu':'ഊ','e':'എ','ee':'ഏ','o':'ഒ','oo':'ഓ','ai':'ഐ','au':'ഔ'};
+const V_SIGN = {'a':'','aa':'ാ','i':'ി','ii':'ീ','u':'ു','uu':'ൂ','e':'െ','ee':'േ','o':'ൊ','oo':'ോ','ai':'ൈ','au':'ൌ'};
+const VIRAMA = '്';
+const CLUSTERS = {'ksh':'ക്ഷ','gny':'ജ്ഞ','ngg':'ങ്ങ','nth':'ന്ത','ndh':'ന്ധ','tr':'ത്ര','dr':'ദ്ര','kr':'ക്ര','pr':'പ്ര','st':'സ്ത'};
+
+function normalizeInput(s){
+  return (s||'').trim()
+    .replace(/[—–]/g,'-')
+    .replace(/ā/g,'aa').replace(/ī/g,'ii').replace(/ū/g,'uu').replace(/ō/g,'oo')
+    .replace(/\s+/g,' ');
+}
+
+function startsWithAny(str, arr){
+  for(const a of arr) if(str.startsWith(a)) return a;
+  return null;
+}
+
+function transliterateWord(word){
+  if(!word) return '';
+  if(/^[\d\.,\?\!]+$/.test(word)) return word;
+  let i = 0;
+  let out = '';
+  word = word.toLowerCase();
+
+  while(i < word.length){
+    const rest = word.slice(i);
+
+    // clusters (longest first)
+    const ckeys = Object.keys(CLUSTERS).sort((a,b)=>b.length-a.length);
+    const ck = startsWithAny(rest, ckeys);
+    if(ck){ out += CLUSTERS[ck]; i += ck.length; continue; }
+
+    // independent vowel (word-begin or alone)
+    const vkeys = Object.keys(INDEP_VOW).sort((a,b)=>b.length-a.length);
+    const vk = startsWithAny(rest, vkeys);
+    if(vk){ out += INDEP_VOW[vk]; i += vk.length; continue; }
+
+    // consonant + (optional) vowel sign
+    const consKeys = Object.keys(CONS).sort((a,b)=>b.length-a.length);
+    const ck2 = startsWithAny(rest, consKeys);
+    if(ck2){
+      const cons = CONS[ck2]; i += ck2.length;
+      const look = word.slice(i);
+      const vkeys2 = Object.keys(V_SIGN).sort((a,b)=>b.length-a.length);
+      const vs = startsWithAny(look, vkeys2);
+      if(vs){
+        out += cons + V_SIGN[vs];
+        i += vs.length;
+      } else {
+        // if next char is consonant -> virama join; else inherent vowel (no sign)
+        const next = word[i] || '';
+        if(next && /^[bcdfghjklmnpqrstvwxyz]/.test(next)) out += cons + VIRAMA;
+        else out += cons;
+      }
+      continue;
+    }
+
+    // fallback (single chars)
+    const ch = word[i];
+    if(INDEP_VOW[ch]) out += INDEP_VOW[ch];
+    else if(ch === '-') out += '-';
+    else out += ch;
+    i++;
+  }
+  return out;
+}
+
+function transliterate(text){
+  text = normalizeInput(text);
+  if(!text) return '';
+  const parts = text.split(/(\s+)/); // keep spaces
+  return parts.map(p => {
+    if(/\s+/.test(p)) return p;
+    if(/^[\d\.\,\?\!]+$/.test(p)) return p;
+    return transliterateWord(p);
+  }).join('');
+}
+
+/* --- Names preservation logic --- */
+function isBracketed(tok){ return /^\[.+\]$/.test(tok); }
+function stripBrackets(tok){ return tok.replace(/^\[(.+)\]$/,'$1'); }
+function isCapitalized(tok){ return /^[A-Z][a-z]+$/.test(tok); }
+
+function convertWithPreserve(original){
+  if(!original) return '';
+  const parts = original.split(/(\s+)/);
+  return parts.map(p => {
+    if(/\s+/.test(p)) return p;
+    if(isBracketed(p)) return stripBrackets(p);
+    if(/^[\d\.,\?\!]+$/.test(p)) return p;
+    if(isCapitalized(p)) return p; // preserve capitalization-based names
+    return transliterate(p.toLowerCase());
+  }).join('');
+}
+
+/* =======================
+   Voice engine (robust)
+   - enumerates voices
+   - auto-select Malayalam (ml) voice if present
+   - fallback to en-IN or first voice
+   - smart speak: preserved names in English voice, transliterated text with Malayalam voice
+   ======================= */
+
+const voiceSelect = document.getElementById('voiceSelect');
+const rateInput = document.getElementById('rate');
+const pitchInput = document.getElementById('pitch');
+
+let voiceList = [];
+
+function populateVoices(){
+  voiceList = speechSynthesis.getVoices() || [];
+  voiceSelect.innerHTML = '';
+  // prefer Malayalam voices first
+  const mlCandidates = voiceList.filter(v => /ml|malayalam/i.test(v.lang + ' ' + v.name));
+  const enInCandidates = voiceList.filter(v => /en-?in/i.test(v.lang));
+  const other = voiceList.filter(v => !mlCandidates.includes(v) && !enInCandidates.includes(v));
+  const ordered = [...mlCandidates, ...enInCandidates, ...other];
+
+  if(ordered.length === 0){
+    const opt = document.createElement('option');
+    opt.value = 'default';
+    opt.textContent = 'Default system voice';
+    voiceSelect.appendChild(opt);
+    return;
+  }
+
+  ordered.forEach(v => {
+    const opt = document.createElement('option');
+    opt.value = v.name + '||' + v.lang;
+    opt.textContent = `${v.name} — ${v.lang} ${v.default ? '(default)' : ''}`;
+    voiceSelect.appendChild(opt);
+  });
+}
+
+populateVoices();
+if ('onvoiceschanged' in speechSynthesis) speechSynthesis.onvoiceschanged = () => { populateVoices(); chooseDefaultVoice(); };
+
+function findVoiceByPref(regex){
+  for(const v of voiceList) if(regex.test(v.lang + ' ' + v.name)) return v;
+  return null;
+}
+
+function chooseDefaultVoice(){
+  // prefer ml > en-IN > first
+  const ml = findVoiceByPref(/(^| )ml|malayalam/i);
+  const en = findVoiceByPref(/en-?in/i) || findVoiceByPref(/en/i);
+  const pick = ml || en || voiceList[0] || null;
+  if(!pick) return;
+  for(const opt of voiceSelect.options){
+    if(opt.textContent.includes(pick.name) && opt.textContent.includes(pick.lang)){
+      voiceSelect.value = opt.value;
+      break;
+    }
+  }
+}
+setTimeout(chooseDefaultVoice, 600);
+
+/* speak helpers */
+function resolveSelectedVoice(){
+  const val = voiceSelect.value || '';
+  if(!val || val === 'default') return null;
+  const [name,lang] = val.split('||');
+  return voiceList.find(v => v.name === name && v.lang === lang) || null;
+}
+
+function speakRaw(text, voiceObj = null, rate = 0.95, pitch = 1.0){
+  if(!text) return;
+  const synth = window.speechSynthesis;
+  const utt = new SpeechSynthesisUtterance(text);
+  if(voiceObj) utt.voice = voiceObj;
+  utt.rate = rate; utt.pitch = pitch;
+  // set language for better engine selection
+  if(utt.voice && utt.voice.lang) utt.lang = utt.voice.lang;
+  synth.speak(utt);
+}
+
+/* Smart speak implementation:
+   - split original input tokens
+   - bracketed or capitalized tokens considered "names"
+   - speak names with English voice (en-IN if available) and transliterated tokens with Malayalam voice (ml)
+   - queue utterances properly to keep order
+*/
+function speakSmart(original){
+  if(!original) return;
+  const parts = original.split(/(\s+)/);
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const mlVoice = findVoiceByPref(/(^| )ml|malayalam/i) || findVoiceByPref(/en-?in/i) || voiceList[0] || null;
+  const engVoice = findVoiceByPref(/en-?in/i) || findVoiceByPref(/en/i) || voiceList[0] || null;
+  const rate = parseFloat(rateInput.value || 0.95);
+  const pitch = parseFloat(pitchInput.value || 1.0);
+
+  // speak sequentially: create utterances and schedule
+  for(const p of parts){
+    if(/\s+/.test(p)){
+      // small pause by speaking a short silence utterance (some engines ignore silence; optional)
+      continue;
+    }
+    if(isBracketed(p)){
+      const name = stripBrackets(p);
+      const u = new SpeechSynthesisUtterance(name);
+      if(engVoice) u.voice = engVoice;
+      u.rate = rate; u.pitch = pitch; synth.speak(u);
+    } else if(isCapitalized(p)){
+      const u = new SpeechSynthesisUtterance(p);
+      if(engVoice) u.voice = engVoice;
+      u.rate = rate; u.pitch = pitch; synth.speak(u);
+    } else {
+      const mal = transliterate(p.toLowerCase());
+      const u = new SpeechSynthesisUtterance(mal);
+      if(mlVoice) u.voice = mlVoice;
+      u.rate = rate; u.pitch = pitch; synth.speak(u);
+    }
+  }
+}
+
+/* speak the output (full output text) */
+function speakOutputText(text){
+  if(!text) return;
+  // If the selected voice is Malayalam-pref, speak directly; otherwise try to find Malayalam voice fallback then speak
+  const selectedVoice = resolveSelectedVoice();
+  const mlPref = findVoiceByPref(/(^| )ml|malayalam/i);
+  const chosen = selectedVoice || mlPref || findVoiceByPref(/en-?in/i) || voiceList[0] || null;
+  const rate = parseFloat(rateInput.value || 0.95);
+  const pitch = parseFloat(pitchInput.value || 1.0);
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  if(chosen) utt.voice = chosen;
+  utt.rate = rate; utt.pitch = pitch;
+  synth.speak(utt);
+}
+
+/* speak only preserved names from original input */
+function speakPreservedNames(original){
+  if(!original) return;
+  const parts = original.split(/(\s+)/);
+  const names = parts.filter(p => isBracketed(p) || isCapitalized(p)).map(p => isBracketed(p) ? stripBrackets(p) : p);
+  if(names.length === 0){ alert('No preserved names found. Capitalize or wrap names with [ ] to preserve.'); return; }
+  const engVoice = findVoiceByPref(/en-?in/i) || findVoiceByPref(/en/i) || voiceList[0] || null;
+  const rate = parseFloat(rateInput.value || 0.95);
+  const pitch = parseFloat(pitchInput.value || 1.0);
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  for(const n of names){
+    const u = new SpeechSynthesisUtterance(n);
+    if(engVoice) u.voice = engVoice;
+    u.rate = rate; u.pitch = pitch; synth.speak(u);
+  }
+}
+
+/* =====================
+   UI wiring
+   ===================== */
+
+const inputEl = document.getElementById('input');
+const outEl = document.getElementById('output');
+const convertBtn = document.getElementById('convert');
+const markBtn = document.getElementById('mark');
+const copyBtn = document.getElementById('copyOut');
+const clearBtn = document.getElementById('clear');
+const sampleChips = document.querySelectorAll('.chip');
+const speakMalayBtn = document.getElementById('speakMalay');
+const speakNamesBtn = document.getElementById('speakNames');
+const speakSmartBtn = document.getElementById('speakSmart');
+
+convertBtn.addEventListener('click', ()=> {
+  outEl.textContent = convertWithPreserve(inputEl.value) || '(no output)';
+});
+
+// mark selection as name: wrap with []
+markBtn.addEventListener('click', ()=>{
+  const ta = inputEl;
+  const s = ta.selectionStart, e = ta.selectionEnd;
+  if(s === e) return;
+  const before = ta.value.slice(0,s);
+  const sel = ta.value.slice(s,e);
+  const after = ta.value.slice(e);
+  ta.value = before + '[' + sel + ']' + after;
+  ta.focus(); ta.selectionStart = s; ta.selectionEnd = e + 2;
+  outEl.textContent = convertWithPreserve(ta.value) || '(no output)';
+});
+
+copyBtn.addEventListener('click', async ()=>{
+  const txt = outEl.textContent || '';
+  if(!txt) return;
+  try{
+    await navigator.clipboard.writeText(txt);
+    copyBtn.textContent = 'Copied ✓';
+    setTimeout(()=>copyBtn.textContent = 'Copy Output',1200);
+  }catch(e){
+    alert('Copy failed — your browser may block clipboard access.');
+  }
+});
+
+clearBtn.addEventListener('click', ()=>{ inputEl.value = ''; outEl.textContent = '(converted text will appear here)'; });
+
+sampleChips.forEach(c => c.addEventListener('click', ()=>{ inputEl.value = c.textContent; outEl.textContent = convertWithPreserve(inputEl.value); }));
+
+// speak output: tries to use Malayalam voice (or fallback)
+speakMalayBtn.addEventListener('click', ()=> {
+  const text = outEl.textContent || '';
+  if(!text) return;
+  speakOutputText(text);
+});
+
+// speak preserved names from original input
+speakNamesBtn.addEventListener('click', ()=> { speakPreservedNames(inputEl.value || ''); });
+
+// smart speak
+speakSmartBtn.addEventListener('click', ()=> { speakSmart(inputEl.value || ''); });
+
+// live preview (lightweight)
+inputEl.addEventListener('input', ()=> { outEl.textContent = convertWithPreserve(inputEl.value).slice(0,800) + (inputEl.value.length > 800 ? '…' : ''); });
+
+// keyboard shortcut: Ctrl/Cmd + Enter to convert
+inputEl.addEventListener('keydown', (e)=> { if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'enter'){ convertBtn.click(); } });
+
+// ensure voices loaded and default chosen after voiceschanged
+if(typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = () => { populateVoices(); chooseDefaultVoice(); };
+}
+
+// helper: convertWithPreserve available to UI
+function convertWithPreserve(text){ return convertWithPreserveMain(text); }
+
+/* Avoid name conflict: wrap actual convertWithPreserve logic in unique function used above */
+function convertWithPreserveMain(original){
+  return convertWithPreserveImplementation(original);
+}
+
+/* To avoid accidental overshadowing, create final wrapper under a new name */
+function convertWithPreserveImplementation(original){
+  return (function(orig){
+    if(!orig) return '';
+    // Keep exact capitalization detection for preserved names
+    const parts = orig.split(/(\s+)/);
+    return parts.map(p => {
+      if(/\s+/.test(p)) return p;
+      if(isBracketed(p)) return stripBrackets(p);
+      if(/^[\d\.,\?\!]+$/.test(p)) return p;
+      if(isCapitalized(p)) return p;
+      return transliterate(p.toLowerCase());
+    }).join('');
+  })(original);
+}
+
+/* small safe-call to initialize voice list */
+setTimeout(()=>{ populateVoices(); chooseDefaultVoice(); }, 400);
+
+</script>
+</body>
+</html>
